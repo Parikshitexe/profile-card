@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f6f8">
+<link rel="icon" type="image/png" href="avatar (1).png">
+<title>Parikshit Sharma | Software Engineer</title>
+<script>
+try { const saved = localStorage.getItem('profile-theme'); document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+catch { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+</script>
+<style>
+:root { color-scheme:light; --page:#f5f6f8; --card:#fff; --panel:#fafafb; --text:#20232a; --muted:#626b79; --accent:#963f13; --accent-hover:#7d330f; --chip:#fff1e8; --line:#e7e9ed; --focus:#8050d8; --shadow:0 24px 70px rgba(28,35,47,.13); }
+[data-theme="dark"] { color-scheme:dark; --page:#15171b; --card:#21242a; --panel:#1b1e24; --text:#f1f2f4; --muted:#b5bac4; --accent:#ffa46f; --accent-hover:#ffc29c; --chip:#3a2a22; --line:#383c44; --focus:#c9a8ff; --shadow:0 24px 70px rgba(0,0,0,.36); }
+* { box-sizing:border-box; } body { min-height:100vh; min-height:100svh; margin:0; padding:28px 20px; display:flex; align-items:center; justify-content:center; overflow-x:hidden; background:radial-gradient(ellipse at 50% 0%,var(--chip),transparent 57%),var(--page); color:var(--text); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; transition:background-color .25s,color .25s; }
+button,a { font:inherit; } :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.profile-card { width:min(100%,1120px); display:grid; grid-template-columns:300px minmax(0,1fr); overflow:hidden; border:1px solid var(--line); border-radius:26px; background:var(--card); box-shadow:var(--shadow); animation:card-enter .55s ease both; }
+.sidebar { position:relative; padding:32px 25px 26px; border-right:1px solid var(--line); text-align:center; }
+.theme-toggle { position:absolute; top:17px; right:17px; width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--page); color:var(--text); cursor:pointer; transition:transform .2s,background-color .25s; }
+.theme-toggle:hover { transform:rotate(-12deg) scale(1.06); } .theme-toggle svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.icon-sun,[data-theme="dark"] .icon-moon { display:none; } [data-theme="dark"] .icon-sun { display:block; }
+.avatar-wrap { position:relative; width:112px; height:112px; margin:17px auto 13px; display:grid; place-items:center; }
+.avatar-wrap::before { content:""; position:absolute; inset:2px; border-radius:50%; background:linear-gradient(135deg,#f4a26e,#edcf9e 52%,#a897ff); opacity:.85; filter:blur(14px); }
+.avatar { position:relative; width:98px; height:98px; border-radius:50%; object-fit:cover; object-position:center 38%; border:3px solid var(--card); box-shadow:0 0 0 1px var(--line),0 8px 20px rgba(0,0,0,.15); }
+.location { display:inline-flex; gap:6px; margin:0 0 10px; padding:6px 11px; border:1px solid var(--line); border-radius:999px; background:var(--page); color:var(--muted); font-size:12px; font-weight:650; }
+h1 { margin:0; font-size:clamp(25px,3vw,31px); line-height:1.15; letter-spacing:-.045em; } .role { margin:8px 0 0; color:var(--muted); font-size:15px; }
+.stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:20px 0 0; } .stat { min-width:0; padding:10px 3px; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.stat strong { display:block; font-size:15px; line-height:1.2; } .stat span { display:block; margin-top:4px; color:var(--muted); font-size:9px; }
+.socials { display:flex; justify-content:center; gap:9px; margin-top:17px; } .social-link { width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); text-decoration:none; }
+.social-link:hover { color:var(--accent); border-color:var(--accent); } .social-link svg { width:19px; height:19px; fill:currentColor; }
+.save-button { width:100%; min-height:44px; margin-top:15px; padding:10px 14px; border:0; border-radius:11px; background:var(--accent); color:#fff; cursor:pointer; font-size:13px; font-weight:750; }
+[data-theme="dark"] .save-button { color:#24160e; } .save-button:hover { background:var(--accent-hover); } .note { min-height:0; margin:6px 0 0; color:var(--muted); font-size:11px; }
+.content { min-width:0; padding:31px 36px 34px; } .skills-section { margin-bottom:22px; } h2 { margin:0 0 11px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+.skills { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; } .skill { padding:7px 12px; border:1px solid color-mix(in srgb,var(--accent) 18%,transparent); border-radius:999px; background:var(--chip); color:var(--accent); font-size:12px; font-weight:700; transition:transform .2s,box-shadow .2s; }
+.skill:hover { transform:translateY(-2px); box-shadow:0 5px 12px rgba(0,0,0,.1); }
+.tabs { display:flex; gap:5px; overflow-x:auto; overscroll-behavior-inline:contain; border-bottom:1px solid var(--line); scrollbar-width:thin; }
+.tab { flex:0 0 auto; padding:11px 15px 12px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--muted); cursor:pointer; font-size:13px; font-weight:700; white-space:nowrap; }
+.tab:hover { color:var(--text); } .tab[aria-selected="true"] { border-bottom-color:var(--accent); color:var(--accent); }
+.tab-panel { height: 390px; overflow-y: auto; padding-top:21px; } .tab-panel[hidden] { display:none; } .about-copy { margin:0; color:var(--muted); font-size:14px; line-height:1.75; }
+.section-label { margin:22px 0 10px; font-size:12px; letter-spacing:.11em; text-transform:uppercase; }
+.highlights { display:grid; gap:9px; margin:0; padding:0; list-style:none; } .highlights li { position:relative; padding-left:19px; color:var(--muted); font-size:13px; line-height:1.55; }
+.highlights li::before { position:absolute; left:1px; top:.5em; width:7px; height:7px; border-radius:50%; background:var(--accent); content:""; }
+.timeline { position:relative; margin-left:7px; padding-left:23px; border-left:2px solid var(--line); } .timeline-entry { position:relative; }
+.timeline-entry::before { position:absolute; left:-30px; top:5px; width:12px; height:12px; border:3px solid var(--card); border-radius:50%; background:var(--accent); box-shadow:0 0 0 1px var(--accent); content:""; }
+.entry-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:5px 15px; } .entry-heading h3,.project-card h3,.education-item h3 { margin:0; font-size:16px; }
+.date { color:var(--muted); font-size:12px; } .company { margin:5px 0 14px; color:var(--accent); font-size:13px; font-weight:650; }
+.detail-list { display:grid; gap:10px; margin:0; padding-left:19px; color:var(--muted); font-size:13px; line-height:1.6; }
+.project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .project-card { min-width:0; padding:17px; border:1px solid var(--line); border-radius:15px; background:var(--panel); }
+.project-card h3 a { color:var(--text); text-decoration:none; } .project-card h3 a:hover { color:var(--accent); } .project-kind { margin:5px 0 11px; color:var(--muted); font-size:12px; }
+.project-tags { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 12px; padding:0; list-style:none; } .project-tags li { padding:4px 7px; border:1px solid var(--line); border-radius:7px; color:var(--muted); font-size:10px; font-weight:650; }
+.project-card .detail-list { gap:8px; padding-left:17px; font-size:12px; }
+.education-list { display:grid; gap:12px; } .education-item { padding:15px 16px; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+.education-item p { margin:5px 0 0; color:var(--muted); font-size:13px; line-height:1.5; } .certifications { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
+.certifications li { padding:10px 12px; border-left:3px solid var(--accent); border-radius:0 9px 9px 0; background:var(--panel); color:var(--muted); font-size:13px; }
+@keyframes card-enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:899px) { body { display:block; padding:18px 12px; } .profile-card { width:min(100%,680px); margin:0 auto; grid-template-columns:minmax(0,1fr); } .sidebar { padding:25px 22px 21px; border-right:0; border-bottom:1px solid var(--line); } .theme-toggle { top:14px; right:14px; } .avatar-wrap { margin-top:2px; } .stats { max-width:390px; margin:16px auto 0; } .socials { margin-top:13px; } .save-button { max-width:290px; margin-top:12px; } .content { padding:23px 25px 27px; } }
+@media (max-width:560px) { body { padding:10px; } .profile-card { border-radius:20px; } .sidebar { padding:22px 17px 17px; } .avatar-wrap { width:94px; height:94px; margin-bottom:8px; } .avatar { width:82px; height:82px; } .content { padding:19px 17px 23px; } .tab { padding:10px 13px 11px; } .tab-panel { height: 430px; padding-top:17px; } .project-grid { grid-template-columns:minmax(0,1fr); } .entry-heading { display:block; } .entry-heading .date { display:block; margin-top:4px; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+<main class="profile-card" aria-label="Parikshit Sharma profile">
+<aside class="sidebar" aria-labelledby="profile-name">
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.6 8.6 0 1 0 20.2 15.5Z"/></svg>
+<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+</button>
+<div class="avatar-wrap"><img class="avatar" src="avatar (1).png" alt="Pixel art portrait of Parikshit Sharma"></div>
+<p class="location">📍 Pune, India</p><h1 id="profile-name">Parikshit Sharma</h1><p class="role">Software Engineer</p>
+<section class="stats" aria-label="Profile stats"><div class="stat"><strong>1 yr</strong><span>Experience</span></div><div class="stat"><strong>2</strong><span>Live Projects</span></div><div class="stat"><strong>8.67</strong><span>MCA CGPA</span></div></section>
+<nav class="socials" aria-label="Social profiles">
+<a class="social-link" href="https://github.com/Parikshitexe" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.78 2.48 4.35 1.77.1-.73.39-1.23.7-1.52-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.6 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.15 5.56.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
+<a class="social-link" href="https://www.linkedin.com/in/parikshit-sharma23" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.45H4.98V9h2.95v9.45ZM6.46 7.71a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12 10.74h-2.94v-4.6c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.68H9.25V9h2.83v1.29h.04c.39-.74 1.36-1.53 2.8-1.53 2.99 0 3.54 1.97 3.54 4.53v5.16Z"/></svg></a>
+</nav>
+<button class="save-button" id="save-contact" type="button">Save to Contacts</button><p class="note" id="contact-note" aria-live="polite"></p>
+</aside>
+<section class="content" aria-label="Profile details">
+<section class="skills-section" aria-labelledby="skills-title"><h2 id="skills-title">Technical Skills</h2><ul class="skills"><li class="skill">React</li><li class="skill">Node.js</li><li class="skill">TypeScript</li></ul></section>
+<div class="tabs" role="tablist" aria-label="Profile sections">
+<button class="tab" id="tab-about" role="tab" aria-selected="true" aria-controls="panel-about" tabindex="0">About</button><button class="tab" id="tab-experience" role="tab" aria-selected="false" aria-controls="panel-experience" tabindex="-1">Experience</button><button class="tab" id="tab-projects" role="tab" aria-selected="false" aria-controls="panel-projects" tabindex="-1">Projects</button><button class="tab" id="tab-education" role="tab" aria-selected="false" aria-controls="panel-education" tabindex="-1">Education</button>
+</div>
+<section class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
+<p class="about-copy">Software Engineer based in Pune with 1 year of experience building EdTech features for schools, teachers and parents using Angular, Ionic and TypeScript. I've also independently built and deployed two full-stack apps with React and Node.js, including a real-time collaborative code editor. I like REST API design, WebSockets, Docker and automated testing.</p>
+<h3 class="section-label">Highlights</h3><ul class="highlights">
+<li>Built a Bulk Assessment module that lets teachers evaluate 40+ students at once</li><li>Shipped a real-time collaborative code editor, live at <a href="https://collabdev.site" target="_blank" rel="noopener noreferrer">collabdev.site</a></li><li>Achieved an 80% conversion rate across 50+ product demos</li><li>Built Biometrix AI in 30 hours at a National Level Hackathon</li>
+</ul></section>
+<section class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="0" hidden>
+<div class="timeline"><article class="timeline-entry"><header class="entry-heading"><h3>Software Engineer</h3><span class="date">Dec 2025 – Present</span></header><p class="company">BoostMyChild Pvt. Ltd. · Pune</p>
+<ul class="detail-list"><li>Built a Bulk Assessment module in Angular and TypeScript with live progress tracking and status filters, so teachers can evaluate 40+ students at once.</li><li>Built a Holistic Progress Card PDF system in 3 themes using EJS and Puppeteer.</li><li>Developed reusable Ionic components (including a Date Strip) and built Calendar, Leave Request, and Peer &amp; Self Evaluation modules.</li><li>Integrated a Lesson Plan module through REST APIs and added competency-based filtering to the Progress Tracker.</li><li>Wrote Playwright end-to-end tests and Postman API test suites, working with senior developers and QA in Agile sprints.</li></ul></article></div></section>
+<section class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" hidden><div class="project-grid">
+<article class="project-card"><h3><a href="https://collabdev.site" target="_blank" rel="noopener noreferrer">CoDev ↗</a></h3><p class="project-kind">Real-Time Collaborative Code Editor</p>
+<ul class="project-tags" aria-label="CoDev technologies"><li>React</li><li>Node.js</li><li>TypeScript</li><li>MongoDB</li><li>Socket.IO</li><li>Yjs CRDTs</li><li>Docker</li><li>AWS Lightsail</li></ul>
+<ul class="detail-list"><li>Conflict-free concurrent editing with live cursors using Yjs CRDTs.</li><li>Docker-based execution engine for JavaScript, Python, Java and C++ with resource throttling.</li><li>JWT auth and WebSocket rooms, deployed with Docker Compose on AWS Lightsail.</li></ul></article>
+<article class="project-card"><h3><a href="https://settle-up-gamma.vercel.app" target="_blank" rel="noopener noreferrer">SettleUp ↗</a></h3><p class="project-kind">Expense Sharing Platform</p>
+<ul class="project-tags" aria-label="SettleUp technologies"><li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>JWT</li><li>SendGrid</li><li>Node-cron</li></ul>
+<ul class="detail-list"><li>A greedy debt-simplification algorithm that cuts settlement transactions by 30–50%.</li><li>30+ REST API endpoints.</li><li>Automated payment reminders with node-cron and OTP login via SendGrid.</li></ul></article></div></section>
+<section class="tab-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0" hidden>
+<div class="education-list"><article class="education-item"><h3>MCA</h3><p>Dr. D. Y. Patil Institute of Management &amp; Research, Savitribai Phule Pune University</p><p>2024–2026 · CGPA 8.67</p></article>
+<article class="education-item"><h3>BCA</h3><p>Bherulal Patidar PG College, Indore</p><p>2021–2024 · CGPA 7.63</p></article></div>
+<h3 class="section-label">Certifications</h3><ul class="certifications"><li>Software Engineering Certification <span>— Infosys Springboard</span></li><li>Full Stack Web Development <span>— Hitesh Choudhary</span></li></ul></section>
+</section></main>
+<script>
+const themeToggle=document.querySelector('#theme-toggle');
+function updateThemeButton(){const dark=document.documentElement.dataset.theme==='dark';themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeToggle.title=dark?'Switch to light mode':'Switch to dark mode';document.querySelector('meta[name="theme-color"]').content=dark?'#15171b':'#f5f6f8';}
+updateThemeButton();
+themeToggle.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('profile-theme',next);}catch{/* Keep current page theme. */}updateThemeButton();});
+// Tabs show one panel at a time and support arrow-key navigation.
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function activateTab(tab,moveFocus=false){tabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;});if(moveFocus)tab.focus();}
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activateTab(tab));tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();activateTab(tabs[next],true);});});
+// Generate and download a standard vCard without exposing extra contact details in the page.
+document.querySelector('#save-contact').addEventListener('click',()=>{const vcard=['BEGIN:VCARD','VERSION:3.0','N:Sharma;Parikshit;;;','FN:Parikshit Sharma','TITLE:Software Engineer','EMAIL;TYPE=INTERNET,WORK:parikshitsharma704@gmail.com','END:VCARD',''].join('\r\n');const file=new Blob([vcard],{type:'text/vcard;charset=utf-8'});const url=URL.createObjectURL(file);const link=document.createElement('a');link.href=url;link.download='Parikshit-Sharma.vcf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);const note=document.querySelector('#contact-note');note.textContent='Contact card downloaded.';setTimeout(()=>{note.textContent='';},3000);});
+</script>
+</body>
+</html>
+
+
+
+
+
