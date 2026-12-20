@@ -9,6 +9,7 @@ try { const saved = localStorage.getItem('profile-theme'); document.documentElem
 catch { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
 </script>
 <style>
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 :root { color-scheme:light; --page:#f5f6f8; --card:#fff; --panel:#fafafb; --text:#20232a; --muted:#626b79; --accent:#963f13; --accent-hover:#7d330f; --chip:#fff1e8; --line:#e7e9ed; --focus:#8050d8; --shadow:0 24px 70px rgba(28,35,47,.13); }
 [data-theme="dark"] { color-scheme:dark; --page:#15171b; --card:#21242a; --panel:#1b1e24; --text:#f1f2f4; --muted:#b5bac4; --accent:#ffa46f; --accent-hover:#ffc29c; --chip:#3a2a22; --line:#383c44; --focus:#c9a8ff; --shadow:0 24px 70px rgba(0,0,0,.36); }
 * { box-sizing:border-box; } body { min-height:100vh; min-height:100svh; margin:0; padding:28px 20px; display:flex; align-items:center; justify-content:center; overflow-x:hidden; background:radial-gradient(ellipse at 50% 0%,var(--chip),transparent 57%),var(--page); color:var(--text); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; transition:background-color .25s,color .25s; }
@@ -27,8 +28,7 @@ h1 { margin:0; font-size:clamp(25px,3vw,31px); line-height:1.15; letter-spacing:
 .stat strong { display:block; font-size:15px; line-height:1.2; } .stat span { display:block; margin-top:4px; color:var(--muted); font-size:9px; }
 .socials { display:flex; justify-content:center; gap:9px; margin-top:17px; } .social-link { width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); text-decoration:none; }
 .social-link:hover { color:var(--accent); border-color:var(--accent); } .social-link svg { width:19px; height:19px; fill:currentColor; }
-.save-button { width:100%; min-height:44px; margin-top:15px; padding:10px 14px; border:0; border-radius:11px; background:var(--accent); color:#fff; cursor:pointer; font-size:13px; font-weight:750; }
-[data-theme="dark"] .save-button { color:#24160e; } .save-button:hover { background:var(--accent-hover); } .note { min-height:0; margin:6px 0 0; color:var(--muted); font-size:11px; }
+.email-link { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:42px; margin-top:15px; padding:10px 14px; border:1px solid var(--accent); border-radius:11px; background:var(--chip); color:var(--accent); text-decoration:none; font-size:13px; font-weight:750; transition:transform .2s,background-color .2s; } .email-link:hover { transform:translateY(-1px); background:var(--page); }
 .content { min-width:0; padding:31px 36px 34px; } .skills-section { margin-bottom:22px; } h2 { margin:0 0 11px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
 .skills { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; } .skill { padding:7px 12px; border:1px solid color-mix(in srgb,var(--accent) 18%,transparent); border-radius:999px; background:var(--chip); color:var(--accent); font-size:12px; font-weight:700; transition:transform .2s,box-shadow .2s; }
 .skill:hover { transform:translateY(-2px); box-shadow:0 5px 12px rgba(0,0,0,.1); }
@@ -52,9 +52,32 @@ h1 { margin:0; font-size:clamp(25px,3vw,31px); line-height:1.15; letter-spacing:
 .education-item p { margin:5px 0 0; color:var(--muted); font-size:13px; line-height:1.5; } .certifications { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
 .certifications li { padding:10px 12px; border-left:3px solid var(--accent); border-radius:0 9px 9px 0; background:var(--panel); color:var(--muted); font-size:13px; }
 @keyframes card-enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-@media (max-width:899px) { body { display:block; padding:18px 12px; } .profile-card { width:min(100%,680px); margin:0 auto; grid-template-columns:minmax(0,1fr); } .sidebar { padding:25px 22px 21px; border-right:0; border-bottom:1px solid var(--line); } .theme-toggle { top:14px; right:14px; } .avatar-wrap { margin-top:2px; } .stats { max-width:390px; margin:16px auto 0; } .socials { margin-top:13px; } .save-button { max-width:290px; margin-top:12px; } .content { padding:23px 25px 27px; } }
-@media (max-width:560px) { body { padding:10px; } .profile-card { border-radius:20px; } .sidebar { padding:22px 17px 17px; } .avatar-wrap { width:94px; height:94px; margin-bottom:8px; } .avatar { width:82px; height:82px; } .content { padding:19px 17px 23px; } .tab { padding:10px 13px 11px; } .tab-panel { height: 430px; padding-top:17px; } .project-grid { grid-template-columns:minmax(0,1fr); } .entry-heading { display:block; } .entry-heading .date { display:block; margin-top:4px; } }
+@media (max-width:899px) { body { display:block; padding:18px 12px; } .profile-card { width:min(100%,680px); margin:0 auto; grid-template-columns:minmax(0,1fr); } .sidebar { padding:25px 22px 21px; border-right:0; border-bottom:1px solid var(--line); } .theme-toggle { top:14px; right:14px; } .avatar-wrap { margin-top:2px; } .stats { max-width:390px; margin:16px auto 0; } .socials { margin-top:13px; } .content { padding:23px 25px 27px; } }
+@media (max-width:560px) { .repo-list { grid-template-columns:minmax(0,1fr); } .repo-controls { align-items:flex-start; flex-direction:column; } body { padding:10px; } .profile-card { border-radius:20px; } .sidebar { padding:22px 17px 17px; } .avatar-wrap { width:94px; height:94px; margin-bottom:8px; } .avatar { width:82px; height:82px; } .content { padding:19px 17px 23px; } .tab { padding:10px 13px 11px; } .tab-panel { height: 430px; padding-top:17px; } .project-grid { grid-template-columns:minmax(0,1fr); } .entry-heading { display:block; } .entry-heading .date { display:block; margin-top:4px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+.live-github { margin-top:24px; padding-top:19px; border-top:1px solid var(--line); }
+.live-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.live-heading h3 { margin:0; font-size:15px; }
+.repo-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0; }
+.repo-filters { display:flex; flex-wrap:wrap; gap:6px; }
+.filter-chip { padding:5px 9px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); cursor:pointer; font-size:11px; font-weight:650; }
+.filter-chip[aria-pressed="true"] { border-color:var(--accent); background:var(--chip); color:var(--accent); }
+.repo-sort { max-width:160px; padding:7px 9px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--text); font-size:11px; }
+.repo-status { min-height:19px; margin:9px 0; color:var(--muted); font-size:12px; }
+.repo-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.repo-card { min-width:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+.repo-name { color:var(--text); font-size:13px; font-weight:750; overflow-wrap:anywhere; }
+.repo-name:hover { color:var(--accent); }
+.repo-description { min-height:34px; margin:6px 0 10px; color:var(--muted); font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+.repo-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px 11px; color:var(--muted); font-size:10px; }
+.repo-language { display:inline-flex; align-items:center; gap:5px; }
+.language-dot { width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#858b95; }
+.repo-state { padding:14px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); font-size:12px; line-height:1.5; }
+.repo-state a { color:var(--accent); font-weight:700; }
+.repo-retry { display:block; margin-top:9px; padding:7px 11px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); cursor:pointer; font-size:12px; font-weight:700; }
+.skeleton { min-height:94px; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:linear-gradient(100deg,var(--panel) 30%,var(--line) 48%,var(--panel) 65%); background-size:220% 100%; animation:shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position-x:-220%; } }
+@media (max-width:560px) { .repo-list { grid-template-columns:minmax(0,1fr); } .repo-controls { align-items:flex-start; flex-direction:column; } }
 </style>
 </head>
 <body>
@@ -71,7 +94,7 @@ h1 { margin:0; font-size:clamp(25px,3vw,31px); line-height:1.15; letter-spacing:
 <a class="social-link" href="https://github.com/Parikshitexe" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.78 2.48 4.35 1.77.1-.73.39-1.23.7-1.52-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.6 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.15 5.56.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
 <a class="social-link" href="https://www.linkedin.com/in/parikshit-sharma23" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.45H4.98V9h2.95v9.45ZM6.46 7.71a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12 10.74h-2.94v-4.6c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.68H9.25V9h2.83v1.29h.04c.39-.74 1.36-1.53 2.8-1.53 2.99 0 3.54 1.97 3.54 4.53v5.16Z"/></svg></a>
 </nav>
-<button class="save-button" id="save-contact" type="button">Save to Contacts</button><p class="note" id="contact-note" aria-live="polite"></p>
+<a class="email-link" href="mailto:parikshitsharma704@gmail.com">Email me</a>
 </aside>
 <section class="content" aria-label="Profile details">
 <section class="skills-section" aria-labelledby="skills-title"><h2 id="skills-title">Technical Skills</h2><ul class="skills"><li class="skill">React</li><li class="skill">Node.js</li><li class="skill">TypeScript</li></ul></section>
@@ -92,7 +115,12 @@ h1 { margin:0; font-size:clamp(25px,3vw,31px); line-height:1.15; letter-spacing:
 <ul class="detail-list"><li>Conflict-free concurrent editing with live cursors using Yjs CRDTs.</li><li>Docker-based execution engine for JavaScript, Python, Java and C++ with resource throttling.</li><li>JWT auth and WebSocket rooms, deployed with Docker Compose on AWS Lightsail.</li></ul></article>
 <article class="project-card"><h3><a href="https://settle-up-gamma.vercel.app" target="_blank" rel="noopener noreferrer">SettleUp ↗</a></h3><p class="project-kind">Expense Sharing Platform</p>
 <ul class="project-tags" aria-label="SettleUp technologies"><li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>JWT</li><li>SendGrid</li><li>Node-cron</li></ul>
-<ul class="detail-list"><li>A greedy debt-simplification algorithm that cuts settlement transactions by 30–50%.</li><li>30+ REST API endpoints.</li><li>Automated payment reminders with node-cron and OTP login via SendGrid.</li></ul></article></div></section>
+<ul class="detail-list"><li>A greedy debt-simplification algorithm that cuts settlement transactions by 30–50%.</li><li>30+ REST API endpoints.</li><li>Automated payment reminders with node-cron and OTP login via SendGrid.</li></ul></article></div><div class="live-github" aria-labelledby="live-github-title">
+<div class="live-heading"><h3 id="live-github-title">Live from GitHub</h3><a href="https://github.com/Parikshitexe" target="_blank" rel="noopener noreferrer">View profile</a></div>
+<div class="repo-controls"><div class="repo-filters" id="repo-filters" aria-label="Filter repositories by language"></div><label><span class="sr-only">Sort repositories</span><select class="repo-sort" id="repo-sort"><option value="updated">Recently updated</option><option value="stars">Most stars</option></select></label></div>
+<p class="repo-status" id="repo-status" aria-live="polite">Loading public repositories…</p>
+<div class="repo-list" id="repo-list" aria-busy="true"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
+</div></section>
 <section class="tab-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0" hidden>
 <div class="education-list"><article class="education-item"><h3>MCA</h3><p>Dr. D. Y. Patil Institute of Management &amp; Research, Savitribai Phule Pune University</p><p>2024–2026 · CGPA 8.67</p></article>
 <article class="education-item"><h3>BCA</h3><p>Bherulal Patidar PG College, Indore</p><p>2021–2024 · CGPA 7.63</p></article></div>
@@ -107,11 +135,37 @@ themeToggle.addEventListener('click',()=>{const next=document.documentElement.da
 const tabs=[...document.querySelectorAll('[role="tab"]')];
 function activateTab(tab,moveFocus=false){tabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;});if(moveFocus)tab.focus();}
 tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activateTab(tab));tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();activateTab(tabs[next],true);});});
-// Generate and download a standard vCard without exposing extra contact details in the page.
-document.querySelector('#save-contact').addEventListener('click',()=>{const vcard=['BEGIN:VCARD','VERSION:3.0','N:Sharma;Parikshit;;;','FN:Parikshit Sharma','TITLE:Software Engineer','EMAIL;TYPE=INTERNET,WORK:parikshitsharma704@gmail.com','END:VCARD',''].join('\r\n');const file=new Blob([vcard],{type:'text/vcard;charset=utf-8'});const url=URL.createObjectURL(file);const link=document.createElement('a');link.href=url;link.download='Parikshit-Sharma.vcf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);const note=document.querySelector('#contact-note');note.textContent='Contact card downloaded.';setTimeout(()=>{note.textContent='';},3000);});
+
+// Fetch public repos, cache the API response for ten minutes, and fall back to stale cache on network/API errors.
+const repoEndpoint='https://api.github.com/users/Parikshitexe/repos?per_page=100&sort=updated';
+const repoCacheKey='profile-github-repos-v1';
+const repoCacheAge=10*60*1000;
+const repoList=document.querySelector('#repo-list');
+const repoStatus=document.querySelector('#repo-status');
+const filterBox=document.querySelector('#repo-filters');
+const sortSelect=document.querySelector('#repo-sort');
+let allRepos=[];
+let activeLanguage='All';
+let sortMode='updated';
+const languageColors={JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#3572A5',Java:'#b07219',C:'#555555','C++':'#f34b7d',CSharp:'#178600',Go:'#00ADD8',HTML:'#e34c26',CSS:'#663399',Ruby:'#701516',PHP:'#4F5D95',Shell:'#89e051',Dart:'#00B4AB',Kotlin:'#A97BFF',Rust:'#dea584',Vue:'#41b883',Swift:'#F05138'};
+function makeElement(tag,className,text){const element=document.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element;}
+function readRepoCache(){try{const raw=sessionStorage.getItem(repoCacheKey);if(!raw)return null;const cached=JSON.parse(raw);if(!Array.isArray(cached.repos))return null;return {repos:cached.repos,fresh:Date.now()-cached.savedAt<=repoCacheAge};}catch{return null;}}
+function saveRepoCache(repos){try{sessionStorage.setItem(repoCacheKey,JSON.stringify({savedAt:Date.now(),repos:repos}));}catch{/* Continue without a session cache. */}}
+function setLoading(){repoList.replaceChildren();repoList.setAttribute('aria-busy','true');repoStatus.textContent='Loading public repositories…';for(let i=0;i<4;i++){const skeleton=makeElement('div','skeleton');skeleton.setAttribute('aria-hidden','true');repoList.append(skeleton);}}
+function relativeDate(dateValue){const date=Date.parse(dateValue);if(!Number.isFinite(date))return 'recently updated';const days=Math.max(0,Math.floor((Date.now()-date)/86400000));if(days===0)return 'updated today';if(days===1)return 'updated 1 day ago';if(days<30)return 'updated '+days+' days ago';const months=Math.floor(days/30);if(months<12)return 'updated '+months+' '+(months===1?'month':'months')+' ago';const years=Math.floor(months/12);return 'updated '+years+' '+(years===1?'year':'years')+' ago';}
+function renderFilters(){filterBox.replaceChildren();const languages=[...new Set(allRepos.map(repo=>repo.language).filter(language=>typeof language==='string'&&language))].sort((a,b)=>a.localeCompare(b));['All',...languages].forEach(language=>{const chip=makeElement('button','filter-chip',language);chip.type='button';chip.setAttribute('aria-pressed',String(activeLanguage===language));chip.addEventListener('click',()=>{activeLanguage=language;renderFilters();renderRepos();});filterBox.append(chip);});}
+function renderRepos(){repoList.replaceChildren();repoList.setAttribute('aria-busy','false');let repos=allRepos.filter(repo=>activeLanguage==='All'||repo.language===activeLanguage);repos=[...repos].sort((a,b)=>sortMode==='stars'?(Number(b.stargazers_count)||0)-(Number(a.stargazers_count)||0):Date.parse(b.updated_at||0)-Date.parse(a.updated_at||0));repos=repos.slice(0,6);if(!repos.length){repoStatus.textContent=allRepos.length?'No repositories match this language filter.':'No public repositories found.';repoList.append(makeElement('p','repo-state',allRepos.length?'Try another language filter.':'There are no public repositories to show yet.'));return;}repoStatus.textContent='Showing '+repos.length+' public '+(repos.length===1?'repository':'repositories')+'.';repos.forEach(repo=>{const card=makeElement('article','repo-card');const name=makeElement('a','repo-name',repo.name||'Untitled repository');name.href=typeof repo.html_url==='string'?repo.html_url:'https://github.com/Parikshitexe';name.target='_blank';name.rel='noopener noreferrer';const description=makeElement('p','repo-description',repo.description||'No description');const meta=makeElement('div','repo-meta');if(repo.language){const language=makeElement('span','repo-language');const dot=makeElement('span','language-dot');dot.style.backgroundColor=languageColors[repo.language]||'#858b95';dot.setAttribute('aria-hidden','true');language.append(dot,document.createTextNode(repo.language));meta.append(language);}const stars=makeElement('span','repo-stars','★ '+(Number(repo.stargazers_count)||0));const updated=makeElement('span','repo-updated',relativeDate(repo.updated_at));meta.append(stars,updated);card.append(name,description,meta);repoList.append(card);});}
+function showRepoError(message){repoList.replaceChildren();repoList.setAttribute('aria-busy','false');repoStatus.textContent=message;const state=makeElement('div','repo-state');const fallback=makeElement('a','', 'Browse repositories on GitHub');fallback.href='https://github.com/Parikshitexe?tab=repositories';fallback.target='_blank';fallback.rel='noopener noreferrer';const retry=makeElement('button','repo-retry','Try again');retry.type='button';retry.addEventListener('click',()=>loadRepos(true));state.append(fallback,retry);repoList.append(state);}
+async function loadRepos(forceRefresh=false){const cached=readRepoCache();if(!forceRefresh&&cached&&cached.fresh){allRepos=cached.repos.filter(repo=>!repo.fork);renderFilters();renderRepos();return;}setLoading();try{const response=await fetch(repoEndpoint,{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw new Error(response.status===403||response.status===429?'GitHub is rate limiting requests right now.':'GitHub could not load repositories right now.');const data=await response.json();if(!Array.isArray(data))throw new Error('GitHub returned an unexpected response.');const ownRepos=data.filter(repo=>repo&&!repo.fork);saveRepoCache(ownRepos);allRepos=ownRepos;renderFilters();renderRepos();}catch(error){if(cached){allRepos=cached.repos.filter(repo=>!repo.fork);renderFilters();renderRepos();repoStatus.textContent='Showing cached repositories because the live request failed.';}else{showRepoError(error&&error.message?error.message:'Could not load repositories right now.');}}}
+sortSelect.addEventListener('change',()=>{sortMode=sortSelect.value;renderRepos();});
+loadRepos();
 </script>
 </body>
 </html>
+
+
+
+
 
 
 
